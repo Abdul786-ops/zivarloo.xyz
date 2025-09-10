@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zivarloo.xyz - Premium Social Entertainment</title>
+    <link rel='shortcut icon' type='image/x-icon' href='favicon.ico' />
+    <meta name="description" content="Zivarloo.xyz offers premium social entertainment experiences with engaging virtual interactions for adults.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --midnight-blue: #0A1128;          /* Deep Blue */
+            --electric-blue: #2563EB;          /* Electric Blue */
+            --vibrant-cyan: #06B6D4;           /* Vibrant Cyan */
+            --soft-teal: #5EEAD4;              /* Soft Teal */
+            --light-mint: #CCFBF1;             /* Light Mint */
+            --silver-frost: #F0FDFA;           /* Silver Frost */
+            --deep-space: #020617;             /* Deep Space */
+            --gradient-primary: linear-gradient(135deg, var(--electric-blue) 0%, var(--vibrant-cyan) 100%);
+            --gradient-secondary: linear-gradient(135deg, var(--soft-teal) 0%, var(--vibrant-cyan) 100%);
+            --gradient-dark: linear-gradient(135deg, #071426 0%, #0A1128 100%);
+            --shadow-blue: 0 6px 24px rgba(37, 99, 235, 0.3);
+            --shadow-cyan: 0 6px 24px rgba(6, 182, 212, 0.3);
+            --shadow-dark: 0 12px 36px rgba(0, 0, 0, 0.6);
+            --border-radius: 16px;
+            --border-radius-lg: 24px;
+         }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--light-mint);
+            background-color: var(--deep-space);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 1.2rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Age Disclaimer */
+        .age-notice {
+            background: var(--gradient-secondary);
+            color: var(--deep-space);
+            text-align: center;
+            padding: 10px 0;
+            font-weight: 600;
+            font-size: 14px;
+            position: relative;
+            z-index: 1001;
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 30px;
+            left: 0;
+            width: 100%;
+            padding: 15px 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            background: rgba(10, 17, 40, 0.85);
+            backdrop-filter: blur(12px);
+        }
+
+        header.scrolled {
+            top: 0;
+            background-color: rgba(10, 17, 40, 0.95);
+            padding: 15px 0;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--electric-blue);
+            text-decoration: none;
+            font-family: 'Outfit', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+        }
+
+        .logo-img {
+            width: 46px;
+            height: 46px;
+            margin-right: 14px;
+            background: var(--gradient-primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-img::before {
+            content: '';
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background: var(--electric-blue);
+            border-radius: 50%;
+            top: 6px;
+            left: 6px;
+            opacity: 0.8;
+        }
+
+        .logo-img::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: var(--vibrant-cyan);
+            border-radius: 50%;
+            bottom: 6px;
+            right: 6px;
+            opacity: 0.8;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 36px;
+        }
+
+        .nav-link {
+            color: var(--light-mint);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .nav-link:hover {
+            color: var(--electric-blue);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient-primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--light-mint);
+            font-size: 1.6rem;
+            cursor: pointer;
+            z-index: 1002;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: left;
+            overflow: hidden;
+            padding-top: 40px;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-dark);
+            opacity: 0.92;
+            z-index: -1;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: url('https://images.unsplash.com/photo-1643330683233-ff2ac89b002c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1528&q=80') no-repeat center center/cover;
+        }
+
+         .hero-content {
+            max-width: 900px;
+            padding: 0 20px;
+            z-index: 2;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-heading {
+            font-size: 4.2rem;
+            font-weight: 800;
+            margin-bottom: 1.8rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2.4px;
+            text-shadow: 0 0 20px rgba(37, 99, 235, 0.5);
+            animation: pulse 2.5s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { text-shadow: 0 0 15px rgba(37, 99, 235, 0.5); }
+            to { text-shadow: 0 0 25px rgba(37, 99, 235, 0.8), 0 0 40px rgba(6, 182, 212, 0.6); }
+        }
+
+        .hero-subheading {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 3rem;
+            color: var(--silver-frost);
+        }
+
+        .cta-container {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px 36px;
+            border-radius: 50px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: var(--deep-space);
+            box-shadow: var(--shadow-blue);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 36px rgba(37, 99, 235, 0.45);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--electric-blue);
+            border: 2px solid var(--electric-blue);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(37, 99, 235, 0.12);
+            transform: translateY(-4px);
+        }
+
+        /* Floating Animation Elements */
+        .floating-items {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .floating-item {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: floatAnimation 18s infinite linear;
+        }
+
+        .floating-item:nth-child(1) {
+            top: 22%;
+            left: 12%;
+            width: 34px;
+            height: 34px;
+            animation-duration: 22s;
+        }
+
+        .floating-item:nth-child(2) {
+            top: 62%;
+            left: 82%;
+            width: 18px;
+            height: 18px;
+            animation-duration: 28s;
+            animation-delay: 2.5s;
+        }
+
+        .floating-item:nth-child(3) {
+            top: 42%;
+            left: 64%;
+            width: 28px;
+            height: 28px;
+            animation-duration: 20s;
+            animation-delay: 1.2s;
+        }
+
+        .floating-item:nth-child(4) {
+            top: 72%;
+            left: 32%;
+            width: 22px;
+            height: 22px;
+            animation-duration: 25s;
+            animation-delay: 3.5s;
+        }
+
+        @keyframes floatAnimation {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-24px) rotate(180deg); }
+            100% { transform: translateY(0) rotate(360deg); }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 110px 0;
+            position: relative;
+        }
+
+        .section-heading {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3.5rem;
+            position: relative;
+        }
+
+        .section-heading::after {
+            content: '';
+            position: absolute;
+            bottom: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 5px;
+            background: var(--gradient-primary);
+            border-radius: 3px;
+        }
+
+        /* About Section */
+        .about-section {
+            background-color: var(--midnight-blue);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.04"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="40" fill="%232563EB" /></pattern></defs><rect width="100" height="100" fill="url(%23grain)" /></svg>') repeat;
+            z-index: 0;
+        }
+
+        .about-container {
+            max-width: 840px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .about-text {
+            margin-bottom: 2.2rem;
+            font-size: 1.2rem;
+            line-height: 1.9;
+            color: var(--silver-frost);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 36px;
+            margin-top: 45px;
+        }
+
+        .team-member {
+            text-align: center;
+            background: var(--deep-space);
+            padding: 36px 24px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-dark);
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(37, 99, 235, 0.15);
+        }
+
+        .team-member:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-blue);
+        }
+
+        .team-avatar {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            margin: 0 auto 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            color: white;
+        }
+
+        .team-member h4 {
+            color: var(--electric-blue);
+            margin-bottom: 8px;
+        }
+
+        .team-member p {
+            color: var(--silver-frost);
+        }
+
+        /* Features Section */
+        .features-section {
+            background-color: var(--deep-space);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 36px;
+        }
+
+        .feature-card {
+            background: var(--midnight-blue);
+            border-radius: var(--border-radius-lg);
+            padding: 45px 36px;
+            text-align: center;
+            box-shadow: var(--shadow-dark);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(37, 99, 235, 0.15);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-blue);
+            border-color: rgba(37, 99, 235, 0.35);
+        }
+
+        .feature-icon {
+            font-size: 3.5rem;
+            margin-bottom: 24px;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .feature-title {
+            font-size: 1.6rem;
+            margin-bottom: 18px;
+        }
+
+        .feature-card p {
+            color: var(--silver-frost);
+        }
+
+        /* Experiences Section */
+        .experiences-section {
+            background-color: var(--midnight-blue);
+        }
+
+        .experiences-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 36px;
+        }
+
+        .experience-card {
+            background: var(--deep-space);
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-dark);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(37, 99, 235, 0.15);
+        }
+
+        .experience-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-blue);
+            border-color: rgba(37, 99, 235, 0.35);
+        }
+
+        .experience-image {
+            height: 220px;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3.5rem;
+        }
+
+        .experience-content {
+            padding: 28px;
+        }
+
+        .experience-title {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+        }
+
+        .experience-description {
+            color: var(--silver-frost);
+            margin-bottom: 24px;
+        }
+
+        .experience-btn {
+            width: 100%;
+            background: var(--gradient-primary);
+            color: var(--deep-space);
+            font-weight: 600;
+        }
+
+        .experience-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-blue);
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            background: var(--gradient-dark);
+            position: relative;
+        }
+
+        .testimonials-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.04"><defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="2" fill="%232563EB" /></pattern></defs><rect width="100" height="100" fill="url(%23dots)" /></svg>') repeat;
+            z-index: 0;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 36px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-card {
+            background: rgba(10, 17, 40, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: var(--border-radius-lg);
+            padding: 36px;
+            box-shadow: var(--shadow-dark);
+            border: 1px solid rgba(37, 99, 235, 0.15);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 24px;
+            position: relative;
+            color: var(--light-mint);
+        }
+
+        .testimonial-text::before {
+            content: "";
+            font-size: 4.5rem;
+            position: absolute;
+            top: -24px;
+            left: -18px;
+            opacity: 0.2;
+            font-family: serif;
+            color: var(--electric-blue);
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .author-avatar {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 18px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .testimonial-author h4 {
+            margin-bottom: 6px;
+        }
+
+        .testimonial-author p {
+            color: var(--silver-frost);
+            font-size: 0.95rem;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            background-color: var(--deep-space);
+        }
+
+        .faq-container {
+            max-width: 840px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            margin-bottom: 24px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-dark);
+            background: var(--midnight-blue);
+            border: 1px solid rgba(37, 99, 235, 0.15);
+        }
+
+        .faq-question {
+            padding: 24px;
+            background: var(--midnight-blue);
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s ease;
+            color: var(--light-mint);
+        }
+
+        .faq-question:hover {
+            background: rgba(37, 99, 235, 0.08);
+        }
+
+        .faq-question i {
+            transition: transform 0.3s ease;
+            color: var(--electric-blue);
+        }
+
+        .faq-answer {
+            padding: 0 24px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            background: var(--deep-space);
+            color: var(--silver-frost);
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 220px;
+            padding: 24px;
+        }
+
+        .responsible-entertainment {
+            margin-top: 2.5rem;
+        }
+
+        .responsible-entertainment h5 {
+            margin-bottom: 1.2rem;
+            color: var(--silver-frost);
+            text-align: center;
+        }
+
+        .responsible-logos {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .responsible-logos img {
+            border-radius: 5px;
+            height: 40px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--midnight-blue);
+            color: var(--light-mint);
+            padding: 70px 0 36px;
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' width='100' height='100' opacity='0.04'><defs><pattern id='lines' width='10' height='10' patternUnits='userSpaceOnUse'><line x1='0' y1='0' x2='10' y2='10' stroke='%232563EB' stroke-width='0.5' /></pattern></defs><rect width='100' height='100' fill='url(%23lines)' /></svg>') repeat;
+            z-index: 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-column h3 {
+            font-size: 1.25rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+            color: var(--electric-blue);
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30px;
+            height: 3px;
+            background: var(--gradient-primary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--light-mint);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--electric-blue);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light-mint);
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--gradient-primary);
+            color: var(--deep-space);
+            transform: translateY(-3px);
+        }
+
+        .legal-notice {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin-top: 30px;
+            font-size: 0.9rem;
+            text-align: center;
+            color: var(--light-mint);
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--light-mint);
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 968px) {
+            .nav-menu {
+                gap: 24px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-heading {
+                font-size: 2.8rem;
+            }
+            
+            .hero-subheading {
+                font-size: 1.3rem;
+            }
+            
+            .cta-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 320px;
+            }
+            
+            .section-heading {
+                font-size: 2.4rem;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                flex-direction: column;
+                background-color: var(--midnight-blue);
+                width: 100%;
+                height: 100vh;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+                padding: 100px 0 30px;
+                gap: 0;
+                z-index: 1000;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-menu li {
+                margin: 18px 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .floating-item {
+                display: none;
+            }
+            
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .features-grid, .experiences-grid, .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .footer-column h3::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+    </style>
+    
+</head>
+<body>
+    <!-- Age Disclaimer -->
+    <div class="age-notice">
+        <div class="container">
+            <p>ZIVARLOO.XYZ IS A SOCIAL ENTERTAINMENT PLATFORM - YOU MUST BE 18+ TO ACCESS OUR CONTENT</p>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <div class="logo-img">
+                    <i class="fas fa-stars"></i>
+                </div>
+                ZIVARLOO.XYZ
+            </a>
+            
+            <button class="mobile-menu-btn" aria-label="Toggle navigation menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="play.html" class="nav-link">Play Now</a></li>
+                <li><a href="disclaimer.html" class="nav-link">Disclaimer</a></li>
+                <li><a href="terms.html" class="nav-link">Terms</a></li>
+                <li><a href="privacy.html" class="nav-link">Privacy</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-background" aria-hidden="true"></div>
+        <div class="floating-items" aria-hidden="true">
+            <div class="floating-item"></div>
+            <div class="floating-item"></div>
+            <div class="floating-item"></div>
+            <div class="floating-item"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-heading">Elevate Your Digital Experience</h1>
+            <p class="hero-subheading">Zivarloo.xyz transforms social entertainment with immersive virtual adventures designed exclusively for adult audiences.</p>
+            <div class="cta-container">
+                <a href="play.html" class="btn btn-primary">Begin Your Journey</a>
+                <a href="#features" class="btn btn-secondary">Discover More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <h2 class="section-heading">About Zivarloo.xyz</h2>
+            <div class="about-container">
+                <p class="about-text">Zivarloo.xyz was founded by visionary creators dedicated to building engaging social platforms that foster meaningful connections and entertainment. Our purpose is to deliver premium interactive experiences within a secure and responsible digital environment.</p>
+                <p class="about-text">We merge cutting-edge technology with innovative design to craft unforgettable digital journeys. Our dedicated team continually enhances our offerings while maintaining the highest standards of quality and user satisfaction.</p>
+                
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="team-avatar" aria-hidden="true">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h4>Elena Rodriguez</h4>
+                        <p>Innovation Director</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-avatar" aria-hidden="true">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h4>David Kim</h4>
+                        <p>Technical Lead</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-avatar" aria-hidden="true">
+                            <i class="fas fa-paint-brush"></i>
+                        </div>
+                        <h4>Amara Johnson</h4>
+                        <p>Creative Director</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <div class="container">
+            <h2 class="section-heading">Why Choose Zivarloo.xyz?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-bolt feature-icon" aria-hidden="true"></i>
+                    <h3 class="feature-title">Enhanced Performance</h3>
+                    <p>Experience seamless operation with our optimized platform that guarantees rapid loading and responsive interactions across all devices.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt feature-icon" aria-hidden="true"></i>
+                    <h3 class="feature-title">Secure Environment</h3>
+                    <p>Engage with confidence using our advanced security protocols and encryption systems that safeguard your personal information.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-globe feature-icon" aria-hidden="true"></i>
+                    <h3 class="feature-title">Global Community</h3>
+                    <p>Connect with like-minded individuals worldwide in our vibrant network offering exclusive events and collaborative adventures.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experiences Section -->
+    <section class="experiences-section" id="experiences">
+        <div class="container">
+            <h2 class="section-heading">Featured Activities</h2>
+            <div class="experiences-grid">
+                <div class="experience-card">
+                    <div class="experience-image" aria-hidden="true">
+                     <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="experience-content">
+                        <h3 class="experience-title">Cognitive Challenge</h3>
+                        <p class="experience-description">Embark on an intellectual journey through captivating virtual puzzles in this visually stunning adventure across imaginative landscapes.</p>
+                        <a href="play.html" class="btn experience-btn">Start Challenge</a>
+                    </div>
+                </div>
+                <div class="experience-card">
+                    <div class="experience-image" aria-hidden="true">
+                        <i class="fas fa-chess-knight"></i>
+                    </div>
+                    <div class="experience-content">
+                        <h3 class="experience-title">Strategic Pursuit</h3>
+                        <p class="experience-description">Master complex scenarios in this absorbing experience that tests your tactical thinking and problem-solving capabilities.</p>
+                        <a href="play.html" class="btn experience-btn">Begin Pursuit</a>
+                    </div>
+                </div>
+                <div class="experience-card">
+                    <div class="experience-image" aria-hidden="true">
+                        <i class="fas fa-compass"></i>
+                    </div>
+                    <div class="experience-content">
+                        <h3 class="experience-title">Exploration Quest</h3>
+                        <p class="experience-description">Navigate through an engaging journey of discovery, solving unique puzzles to uncover hidden achievements and rewards.</p>
+                        <a href="play.html" class="btn experience-btn">Start Exploration</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section" id="testimonials">
+    <div class="container">
+                <h2 class="section-heading">What Our Users Say</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <p class="testimonial-text">"Zivarloo.xyz has completely transformed my social interactions online. The experiences are immersive and fun!"</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar" aria-hidden="true"><i class="fas fa-user"></i></div>
+                    <div>
+                        <h4>Alex M.</h4>
+                        <p>Long-time User</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">"I love how secure and seamless the platform is. It's rare to find such high-quality entertainment online."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar" aria-hidden="true"><i class="fas fa-user"></i></div>
+                    <div>
+                        <h4>Sophia L.</h4>
+                        <p>Community Member</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">"The variety of experiences keeps me coming back. Highly recommend for anyone looking for premium social engagement."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar" aria-hidden="true"><i class="fas fa-user"></i></div>
+                    <div>
+                        <h4>Jaden K.</h4>
+                        <p>Enthusiast</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="faq-section" id="faq">
+    <div class="container faq-container">
+        <h2 class="section-heading">Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>Is Zivarloo.xyz safe for adults?</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p>Yes, we implement advanced security protocols and content moderation to ensure a safe and responsible environment for adult users.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>Do I need to create an account to play?</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p>Creating an account allows you to save progress and personalize your experience, but some content is accessible without registration.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>Can I access Zivarloo.xyz on mobile?</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p>Absolutely. Our platform is fully responsive and optimized for mobile, tablet, and desktop devices.</p>
+            </div>
+        </div>
+
+        <div class="responsible-entertainment">
+            <h5>Responsible Entertainment Partners</h5>
+            <div class="responsible-logos">
+                <a href="#" target="_blank">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40'><rect width='100' height='40' fill='%231A0933' rx='5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='10' fill='%236E34BF'>Play Responsibly</text></svg>" alt="Play Responsibly">
+                </a>
+                <a href="#" target="_blank">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40'><rect width='100' height='40' fill='%231A0933' rx='5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='10' fill='%236E34BF'>18+ Only</text></svg>" alt="18+ only">
+                </a>
+                <a href="#" target="_blank">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40'><rect width='100' height='40' fill='%231A0933' rx='5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='10' fill='%236E34BF'>Take Breaks</text></svg>" alt="Take Breaks">
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <!-- About Column -->
+            <div class="footer-column">
+                <h3>Zivarloo.xyz</h3>
+                <p>Experience premium social entertainment with immersive virtual adventures, creativity, and engaging global interactions for adults.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+
+            <!-- Quick Links Column -->
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="play.html">Play Now</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#experiences">Featured Activities</a></li>
+                    <li><a href="#features">Why Choose Us?</a></li>
+                </ul>
+            </div>
+
+            <!-- Legal Column -->
+            <div class="footer-column">
+                <h3>Legal & Policies</h3>
+                <ul class="footer-links">
+                    <li><a href="terms.html">Terms of Service</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="disclaimer.html">Disclaimer</a></li>
+                    <li><a href="#">Responsible Entertainment</a></li>
+                </ul>
+            </div>
+
+            <!-- Support Column -->
+            <div class="footer-column">
+                <h3>Support</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Help Center</a></li>
+                    <li>Email: <a href="mailto:support@zivarloo.xyz">support@zivarloo.xyz</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Legal Notice -->
+        <div class="legal-notice">
+            <p><strong>Important:</strong> Zivarloo.xyz is intended for users aged 18+ only. All content is for entertainment purposes; no gambling or monetary transactions are included. Enjoy responsibly.</p>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <p>&copy; 2025 Zivarloo.xyz. Premium Social Entertainment Experiences. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+
+<script>
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+    const navMenu = document.querySelector('.nav-menu');
+
+    mobileMenuBtn.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+    });
+
+    // FAQ Toggle
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+        const question = item.querySelector('.faq-question');
+        question.addEventListener('click', () => {
+            item.classList.toggle('active');
+        });
+    });
+
+    // Header scroll effect
+    const header = document.querySelector('header');
+    window.addEventListener('scroll', () => {
+        if(window.scrollY > 50){
+            header.classList.add('scrolled');
+        } else {
+            header.classList.remove('scrolled');
+        }
+    });
+</script>
+</body>
+</html>

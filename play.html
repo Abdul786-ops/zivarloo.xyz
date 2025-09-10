@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zivarloo.xyz - Premium Interactive Entertainment</title>
+    <link rel='shortcut icon' type='image/x-icon' href='favicon.ico' />
+    <meta name="description" content="Zivarloo.xyz offers premium interactive entertainment with immersive gaming experiences and sophisticated community engagement.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --midnight-blue: #0A1128;          /* Deep Blue */
+            --electric-blue: #2563EB;          /* Electric Blue */
+            --vibrant-cyan: #06B6D4;           /* Vibrant Cyan */
+            --soft-teal: #5EEAD4;              /* Soft Teal */
+            --light-mint: #CCFBF1;             /* Light Mint */
+            --silver-frost: #F0FDFA;           /* Silver Frost */
+            --deep-space: #020617;             /* Deep Space */
+            --gradient-primary: linear-gradient(135deg, var(--electric-blue) 0%, var(--vibrant-cyan) 100%);
+            --gradient-secondary: linear-gradient(135deg, var(--soft-teal) 0%, var(--vibrant-cyan) 100%);
+            --gradient-dark: linear-gradient(135deg, #071426 0%, #0A1128 100%);
+            --shadow-blue: 0 6px 24px rgba(37, 99, 235, 0.3);
+            --shadow-cyan: 0 6px 24px rgba(6, 182, 212, 0.3);
+            --shadow-dark: 0 12px 36px rgba(0, 0, 0, 0.6);
+            --border-radius: 16px;
+            --border-radius-lg: 24px;
+         }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--light-mint);
+            background-color: var(--deep-space);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 1.2rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Age Disclaimer */
+        .age-notice {
+            background: var(--gradient-secondary);
+            color: var(--deep-space);
+            text-align: center;
+            padding: 10px 0;
+            font-weight: 600;
+            font-size: 14px;
+            position: relative;
+            z-index: 1001;
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 30px;
+            left: 0;
+            width: 100%;
+            padding: 15px 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            background: rgba(10, 17, 40, 0.85);
+            backdrop-filter: blur(12px);
+        }
+
+        header.scrolled {
+            top: 0;
+            background-color: rgba(10, 17, 40, 0.95);
+            padding: 15px 0;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--electric-blue);
+            text-decoration: none;
+            font-family: 'Outfit', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+        }
+
+        .logo-img {
+            width: 46px;
+            height: 46px;
+            margin-right: 14px;
+            background: var(--gradient-primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-img::before {
+            content: '';
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background: var(--electric-blue);
+            border-radius: 50%;
+            top: 6px;
+            left: 6px;
+            opacity: 0.8;
+        }
+
+        .logo-img::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: var(--vibrant-cyan);
+            border-radius: 50%;
+            bottom: 6px;
+            right: 6px;
+            opacity: 0.8;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 36px;
+        }
+
+        .nav-link {
+            color: var(--light-mint);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .nav-link:hover {
+            color: var(--electric-blue);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient-primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--light-mint);
+            font-size: 1.6rem;
+            cursor: pointer;
+            z-index: 1002;
+        }
+
+        /* Page content */
+        .page-content {
+            padding: 150px 0 80px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 5px;
+            background: var(--gradient-primary);
+            border-radius: 3px;
+        }
+
+        /* Alert styling */
+        .alert {
+            border-radius: var(--border-radius);
+            border: none;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            background: var(--gradient-primary);
+            color: var(--deep-space);
+            box-shadow: var(--shadow-blue);
+        }
+
+        /* Game selection tabs */
+        .game-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .game-tab {
+            padding: 12px 25px;
+            border-radius: 50px;
+            background: var(--midnight-blue);
+            color: var(--light-mint);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(37, 99, 235, 0.1);
+            font-weight: 600;
+        }
+
+        .game-tab.active {
+            background: var(--gradient-primary);
+            color: var(--deep-space);
+            box-shadow: var(--shadow-blue);
+        }
+
+        .game-tab:hover:not(.active) {
+            background: rgba(37, 99, 235, 0.1);
+        }
+
+        /* Game frame container */
+        .game-container {
+            background-color: var(--midnight-blue);
+            border-radius: var(--border-radius-lg);
+            padding: 2.5rem;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-dark);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(37, 99, 235, 0.1);
+        }
+
+        .game-container:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-primary);
+        }
+
+        .game-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(37, 99, 235, 0.15);
+        }
+
+        .game-frame {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            overflow: hidden;
+            border-radius: var(--border-radius);
+            background: var(--deep-space);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Content cards */
+        .content-card {
+            background-color: var(--midnight-blue);
+            border-radius: var(--border-radius-lg);
+            padding: 2.5rem 2rem;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-dark);
+            transition: all 0.3s ease;
+            height: auto;
+            position: relative;
+            border: 1px solid rgba(37, 99, 235, 0.1);
+        }
+
+        .content-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-primary);
+        }
+
+        .content-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-blue);
+        }
+
+        .content-card h3 {
+            color: var(--electric-blue);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: var(--deep-space);
+            box-shadow: var(--shadow-blue);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(37, 99, 235, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--electric-blue);
+            border: 2px solid var(--electric-blue);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(37, 99, 235, 0.1);
+            transform: translateY(-3px);
+        }
+
+        /* List styling */
+        ul {
+            padding-left: 1.2rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+
+        /* Game canvas styling */
+        #canvas {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: contain;
+            top: 0 !important;
+            left: 0 !important;
+            background: transparent;
+        }
+
+        #game-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .orientation-msg-container {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .orientation-msg-text {
+            color: white;
+            font-size: 24px;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .check-fonts {
+            position: absolute;
+            left: -1000px;
+            top: -1000px;
+        }
+
+        /* Loading spinner */
+        .game-loading {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(2, 6, 23, 0.8);
+            z-index: 10;
+            border-radius: var(--border-radius);
+        }
+
+        .spinner-border {
+            width: 3rem;
+            height: 3rem;
+            color: var(--electric-blue);
+            border: 0.25em solid currentColor;
+            border-right-color: transparent;
+            border-radius: 50%;
+            animation: spinner-border .75s linear infinite;
+        }
+
+        @keyframes spinner-border {
+            to { transform: rotate(360deg); }
+        }
+
+        .visually-hidden {
+            position: absolute !important;
+            width: 1px !important;
+            height: 1px !important;
+            padding: 0 !important;
+            margin: -1px !important;
+            overflow: hidden !important;
+            clip: rect(0,0,0,0) !important;
+            white-space: nowrap !important;
+            border: 0 !important;
+        }
+
+        /* Game-specific styling */
+        .game-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .game-title {
+            font-size: 1.8rem;
+            color: var(--electric-blue);
+            margin: 0;
+        }
+
+        .game-description {
+            color: var(--silver-frost);
+            margin-bottom: 20px;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-4 {
+            margin-bottom: 1.5rem;
+        }
+
+        .mt-3 {
+            margin-top: 1rem;
+        }
+
+        .small {
+            font-size: 0.875rem;
+        }
+
+        .mx-auto {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--midnight-blue);
+            color: var(--light-mint);
+            padding: 70px 0 36px;
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.04"><defs><pattern id="lines" width="10" height="10" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="10" y2="10" stroke="%232563EB" stroke-width="0.5" /></pattern></defs><rect width="100" height="100" fill="url(%23lines)" /></svg>') repeat;
+            z-index: 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-column h3 {
+            font-size: 1.25rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+            color: var(--electric-blue);
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30px;
+            height: 3px;
+            background: var(--gradient-primary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--light-mint);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--electric-blue);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light-mint);
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--gradient-primary);
+            color: var(--deep-space);
+            transform: translateY(-3px);
+        }
+
+        .legal-notice {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin-top: 30px;
+            font-size: 0.9rem;
+            text-align: center;
+            color: var(--light-mint);
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--light-mint);
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .responsible-entertainment {
+            margin-top: 2rem;
+        }
+
+        .responsible-entertainment h5 {
+            margin-bottom: 1rem;
+            color: var(--silver-frost);
+            text-align: center;
+        }
+
+        .responsible-logos {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .responsible-logos img {
+            max-height: 30px;
+            border-radius: 5px;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 968px) {
+            .nav-menu {
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .age-notice {
+                font-size: 0.7rem;
+                padding: 8px 0;
+            }
+            
+            header {
+                top: 30px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .game-frame {
+                height: 350px;
+            }
+            
+            .content-card {
+                padding: 1.5rem;
+            }
+            
+            .game-container {
+                padding: 1.5rem;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .footer-column h3::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                flex-direction: column;
+                background-color: var(--midnight-blue);
+                width: 100%;
+                height: 100vh;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+                padding: 100px 0 30px;
+                gap: 0;
+                z-index: 1000;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-menu li {
+                margin: 15px 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .header-container {
+                flex-direction: row;
+                justify-content: space-between;
+                width: 100%;
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .game-frame {
+                height: 300px;
+            }
+            
+            .page-content {
+                 padding: 140px 0 80px;
+            }
+            
+            .game-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .game-tab {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body ondragstart="return false;" ondrop="return false;">
+    <!-- Age Disclaimer -->
+    <div class="age-notice">
+        <div class="container">
+            <p>ZIVARLOO.XYZ IS A SOCIAL ENTERTAINMENT PLATFORM - YOU MUST BE 18+ TO ACCESS OUR CONTENT</p>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-img">
+                    <i class="fas fa-stars"></i>
+                </div>
+                ZIVARLOO.XYZ
+            </a>
+            
+            <button class="mobile-menu-btn" aria-label="Toggle navigation menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="play.html" class="nav-link">Play Now</a></li>
+                <li><a href="disclaimer.html" class="nav-link">Disclaimer</a></li>
+                <li><a href="terms.html" class="nav-link">Terms</a></li>
+                <li><a href="privacy.html" class="nav-link">Privacy</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Games Page Content -->
+    <div class="page-content">
+    <div class="container">
+        <h2 class="section-title">Begin Your Interactive Adventure</h2>
+        <div class="alert alert-info">
+            <i class="fas fa-gamepad"></i> <strong>Premium Entertainment:</strong> Zivarloo.xyz delivers sophisticated digital experiences—no gambling, no real money, just premium social entertainment!
+        </div>
+
+        <!-- Game Selection Tabs -->
+        <div class="game-tabs">
+            <div class="game-tab active" data-game="cosmic">Cosmic Challenge</div>
+            <div class="game-tab" data-game="ocean">Strategic Pursuit</div>
+            <div class="game-tab" data-game="mountain">Exploration Quest</div>
+        </div>
+
+        <!-- Cosmic Challenge Game -->
+        <div class="game-container" id="cosmic-game">
+            <div class="game-info">
+                <h3 class="game-title">Cosmic Challenge</h3>
+                <div class="game-stats">
+                    <span class="small"><i class="fas fa-users"></i> 5,247 Players Online</span>
+                </div>
+            </div>
+
+            <p class="game-description">
+                Embark on an intellectual journey through captivating virtual puzzles in this visually stunning adventure across imaginative cosmic landscapes. Your cognitive exploration awaits!
+            </p>
+
+            <div class="game-frame">
+                <div id="game-wrapper">
+                    <div class="game-loading">
+                        <div class="spinner-border" role="status">
+                            <span class="visually-hidden">Preparing your cosmic voyage...</span>
+                        </div>
+                    </div>
+                    <div class="check-fonts">
+                        <p class="check-font-1">test 1</p>
+                    </div> 
+                    <canvas id="canvas" class="ani_hack" width="1500" height="600" style="position: relative; top:0px !important; left:0px !important;"></canvas>
+
+                    <div data-orientation="landscape" class="orientation-msg-container">
+                        <p class="orientation-msg-text">Rotate your device for the optimal cosmic experience</p>
+                    </div>
+                    <div id="block_game" style="position: absolute; background-color: transparent; top: 0; left: 0; width: 100%; height: 100%; display:none;"></div>
+                </div>
+            </div>
+
+            <div class="mt-3 text-center">
+                <p class="small">
+                    At Zivarloo.xyz, we specialize in premium entertainment experiences—every interaction is secure, sophisticated, and designed for discerning adults.
+                </p>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <h3>Experience Cosmic Challenge</h3>
+            <p>Prepare for an extraordinary intellectual expedition! Cosmic Challenge delivers premium graphics, engaging puzzles, and fluid gameplay for a truly immersive adventure.</p>
+            <br>
+            <ul>
+                <li><i class="fas fa-play-circle" style="color: var(--electric-blue);"></i> Initiate your cognitive mission with a single touch</li>
+                <li><i class="fas fa-bolt" style="color: var(--electric-blue);"></i> Experience stunning visuals and cosmic panoramas</li>
+                <li><i class="fas fa-chart-line" style="color: var(--electric-blue);"></i> Monitor your progress with sophisticated analytics</li>
+                <li><i class="fas fa-trophy" style="color: var(--electric-blue);"></i> Advance through ranks to become an elite puzzle solver</li>
+                <li><i class="fas fa-shield-alt" style="color: var(--electric-blue);"></i> 100% premium entertainment, zero gambling—just sophisticated engagement!</li>
+            </ul>
+        </div>
+
+        <!-- About Section -->
+        <div class="content-card">
+            <h3>About Zivarloo Entertainment</h3>
+            <p>Zivarloo.xyz is the premier destination for adults seeking sophisticated digital entertainment, innovative experiences, and meaningful social connections—without any real-world stakes.</p>
+            <p>Our dedicated team merges cutting-edge technology with artistic vision to craft experiences that evolve with each interaction.</p>
+            <p>We champion excellence, creative innovation, and immersive environments that keep our community engaged and inspired.</p>
+        </div>
+
+        <!-- Responsible Entertainment -->
+        <div class="responsible-entertainment">
+            <h5>Committed to Responsible Entertainment</h5>
+            <div class="responsible-logos">
+                <a href="#" target="_blank">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40'><rect width='100' height='40' fill='%230A1128' rx='5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='10' fill='%232563EB'>Play Responsibly</text></svg>" alt="Play Responsibly">
+                </a>
+                <a href="#" target="_blank">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40'><rect width='100' height='40' fill='%230A1128' rx='5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='10' fill='%232563EB'>18+ Only</text></svg>" alt="18+ only">
+                </a>
+                <a href="#" target="_blank">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40'><rect width='100' height='40' fill='%230A1128' rx='5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='10' fill='%232563EB'>Take Breaks</text></svg>" alt="Take Breaks">
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+   
+   <!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <!-- About Column -->
+            <div class="footer-column">
+                <h3>Zivarloo.xyz</h3>
+                <p>Experience premium social entertainment with immersive virtual adventures, creativity, and engaging global interactions for adults.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+
+            <!-- Quick Links Column -->
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="play.html">Play Now</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#experiences">Featured Activities</a></li>
+                    <li><a href="#features">Why Choose Us?</a></li>
+                </ul>
+            </div>
+
+            <!-- Legal Column -->
+            <div class="footer-column">
+                <h3>Legal & Policies</h3>
+                <ul class="footer-links">
+                    <li><a href="terms.html">Terms of Service</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="disclaimer.html">Disclaimer</a></li>
+                    <li><a href="#">Responsible Entertainment</a></li>
+                </ul>
+            </div>
+
+            <!-- Support Column -->
+            <div class="footer-column">
+                <h3>Support</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Help Center</a></li>
+                    <li>Email: <a href="mailto:support@zivarloo.xyz">support@zivarloo.xyz</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Legal Notice -->
+        <div class="legal-notice">
+            <p><strong>Important:</strong> Zivarloo.xyz is intended for users aged 18+ only. All content is for entertainment purposes; no gambling or monetary transactions are included. Enjoy responsibly.</p>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <p>&copy; 2025 Zivarloo.xyz. Premium Social Entertainment Experiences. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+
+
+   
+    <!-- JavaScript Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Game JS files -->
+    <script type="text/javascript" src="js/jquery-3.2.1.min.js"></script>
+    <script type="text/javascript" src="js/createjs-2015.11.26.min.js"></script>
+    <script type="text/javascript" src="js/howler.min.js"></script>
+    <script type="text/javascript" src="js/screenfull.js"></script>
+    <script type="text/javascript" src="js/platform.js"></script>
+    <script type="text/javascript" src="js/ios_fullscreen.js"></script>
+    <script type="text/javascript" src="js/ctl_utils.js"></script>
+    <script type="text/javascript" src="js/sprite_lib.js"></script>
+    <script type="text/javascript" src="js/settings.js"></script>
+    <script type="text/javascript" src="js/CSlotSettings.js"></script>
+    <script type="text/javascript" src="js/CLang.js"></script>
+    <script type="text/javascript" src="js/CPreloader.js"></script>
+    <script type="text/javascript" src="js/CMain.js"></script>
+    <script type="text/javascript" src="js/CTextButton.js"></script>
+    <script type="text/javascript" src="js/CGfxButton.js"></script>
+    <script type="text/javascript" src="js/CToggle.js"></script>
+    <script type="text/javascript" src="js/CBetBut.js"></script>
+    <script type="text/javascript" src="js/CMenu.js"></script>
+    <script type="text/javascript" src="js/CGame.js"></script>
+    <script type="text/javascript" src="js/CReelColumn.js"></script>
+    <script type="text/javascript" src="js/CInterface.js"></script>
+    <script type="text/javascript" src="js/CPayTablePanel.js"></script>
+    <script type="text/javascript" src="js/CStaticSymbolCell.js"></script>
+    <script type="text/javascript" src="js/CTweenController.js"></script>
+    <script type="text/javascript" src="js/CCreditsPanel.js"></script>
+    <script type="text/javascript" src="js/CCTLText.js"></script>
+    <script type="text/javascript" src="js/CRechargePanel.js"></script>
+
+
+    
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            const ageNotice = document.querySelector('.age-notice');
+            const ageNoticeHeight = ageNotice.offsetHeight;
+            
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+                header.style.top = '0';
+            } else {
+                header.classList.remove('scrolled');
+                header.style.top = ageNoticeHeight + 'px';
+            }
+        });
+
+        // Set initial header position based on age notice height
+        document.addEventListener('DOMContentLoaded', function() {
+            const header = document.querySelector('header');
+            const ageNotice = document.querySelector('.age-notice');
+            if (ageNotice) {
+                header.style.top = ageNotice.offsetHeight + 'px';
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        mobileMenuBtn.addEventListener('click', function() {
+            navMenu.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navMenu.classList.contains('active') ? 
+                '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+
+        // Close mobile menu when clicking on a link
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Game tab functionality
+        const gameTabs = document.querySelectorAll('.game-tab');
+        
+        gameTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs
+                gameTabs.forEach(t => t.classList.remove('active'));
+                // Add active class to clicked tab
+                tab.classList.add('active');
+                
+                // Here you would typically show/hide different game content
+                // For now, we'll just show a message
+                alert(`Switching to ${tab.textContent} game!`);
+            });
+        });
+
+        // Initialize the fruit slot game
+        function initFruitGame() {
+            try {
+                var oMain = new CMain({
+                    win_occurrence:30,
+                    slot_cash: 100,
+                    min_reel_loop:0,
+                    reel_delay: 6,
+                    time_show_win:2000,
+                    time_show_all_wins: 2000,
+                    money:100,
+                    paytable_symbol_1: [0,0,100,150,200],
+                    paytable_symbol_2: [0,0,50,100,150],
+                    paytable_symbol_3: [0,10,25,50,100],
+                    paytable_symbol_4: [0,10,25,50,100],
+                    paytable_symbol_5: [0,5,15,25,50],
+                    paytable_symbol_6: [0,2,10,20,35],
+                    paytable_symbol_7: [0,1,5,10,15],
+                    audio_enable_on_startup:false,
+                    fullscreen:true,
+                    check_orientation:true,
+                    show_credits:true,
+                    ad_show_counter:3
+                });
+                
+                $(oMain).on("recharge", function (evt) {
+                    var iMoney = 100;
+                    if(s_oGame !== null){
+                        s_oGame.setMoney(iMoney);
+                    }
+                });
+                
+                $(oMain).on("start_session", function (evt) {
+                    // Session start code
+                });
+
+                $(oMain).on("end_session", function (evt) {
+                    // Session end code
+                });
+                
+                $(oMain).on("bet_placed", function (evt, oBetInfo) {
+                    var iBet = oBetInfo.bet;
+                    var iTotBet = oBetInfo.tot_bet;
+                    // Bet placement code
+                });
+                
+                $(oMain).on("save_score", function (evt, iMoney) {
+                    // Score saving code
+                });
+                
+                $(oMain).on("show_preroll_ad", function (evt) {
+                    // Ad display code
+                });
+                
+                $(oMain).on("show_interlevel_ad", function (evt) {
+                    // Interlevel ad code
+                });
+
+                $(oMain).on("share_event", function(evt, iScore) {
+                    // Share event code
+                });
+                     
+                if(isIOS()){
+                    setTimeout(function(){sizeHandler();},200);
+                }else{
+                    sizeHandler();
+                }
+                
+                // Hide loading spinner when game is ready
+                setTimeout(function() {
+                    document.querySelector('.game-loading').style.display = 'none';
+                }, 1000);
+                
+            } catch (error) {
+                console.error('Error initializing game:', error);
+                document.querySelector('.game-loading').style.display = 'none';
+                
+                document.getElementById('game-wrapper').innerHTML = 
+                    '<div style="color: #F5F5F5; text-align: center; padding: 20px;">' +
+                    '<h3>Game Loading Error</h3>' +
+                    '<p>Sorry, there was an issue loading the game. Please refresh the page and try again.</p>' +
+                    '<button class="btn btn-primary mt-3" onclick="window.location.reload()">Reload Game</button>' +
+                    '</div>';
+            }
+        }
+
+        // Wait for the DOM to be fully loaded before initializing the game
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize the game with a small delay to ensure all resources are loaded
+            setTimeout(initFruitGame, 500);
+        });
+    </script>
+
+</body>
+</html>
